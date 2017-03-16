@@ -17,7 +17,7 @@ $ curl http://x:[api-key]@127.0.0.1:8332/
 Errors will be returned with an http status code other than 200, containing a
 JSON object in the form:
 
-`{"error":"message"}`
+`{"error": { message: "message" } }`
 
 
 ## Node API
