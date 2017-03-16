@@ -272,13 +272,14 @@ Example:
 }
 ```
 
-### POST /wallet
+### PUT /wallet/:id
 
 Create a new wallet with a specified ID.
 
 Example:
 
-- Request Body: `{"id":"foo","type":"pubkeyhash"}`
+- Request: PUT /wallet/foo
+- Request Body: `{"type":"pubkeyhash"}`
 - Response Body:
 
 ``` json
@@ -366,11 +367,13 @@ Example:
 }
 ```
 
-### POST /wallet/:id/account
+### PUT /wallet/:id/account/:name
 
 Create account with specified account name.
 
 Example:
+
+- Request: PUT /wallet/foo/account/my-account
 
 - Response Body:
 
