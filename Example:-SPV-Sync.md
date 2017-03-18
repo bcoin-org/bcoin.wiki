@@ -27,18 +27,18 @@ pool.open().then(function() {
   pool.watchAddress(wallet.getAddress());
 
   // Connect, start retrieving and relaying txs
-  pool.connect();
+  pool.connect().then(function() {
+    // Start the blockchain sync.
+    pool.startSync();
 
-  // Start the blockchain sync.
-  pool.startSync();
+    pool.on('tx', function(tx) {
+      walletdb.addTX(tx);
+    });
 
-  pool.on('tx', function(tx) {
-    walletdb.addTX(tx);
-  });
-
-  wallet.on('balance', function(balance) {
-    console.log('Balance updated.');
-    console.log(bcoin.amount.btc(balance.unconfirmed));
+    wallet.on('balance', function(balance) {
+      console.log('Balance updated.');
+      console.log(bcoin.amount.btc(balance.unconfirmed));
+    });
   });
 });
 ```
