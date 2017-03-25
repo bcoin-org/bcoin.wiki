@@ -11,8 +11,8 @@ inherit from the TX object, but can also be signed and modified.
 var bcoin = require('bcoin');
 var assert = require('assert');
 
-// Create an HD master keypair with a mnemonic.
-var master = bcoin.hd.fromMnemonic();
+// Create an HD master keypair.
+var master = bcoin.hd.generate();
 
 // Derive another private hd key (we don't want to use our master key!).
 var key = master.derive('m/44/0/0/0/0');
@@ -85,7 +85,7 @@ Let's try it more realistically:
 var bcoin = require('bcoin');
 var assert = require('assert');
 
-var master = bcoin.hd.fromMnemonic();
+var master = bcoin.hd.generate();
 var key = master.derive('m/44/0/0/0/0');
 var keyring = new bcoin.keyring(key.privateKey);
 var cb = new bcoin.mtx();
