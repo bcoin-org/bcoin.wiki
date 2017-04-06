@@ -60,7 +60,7 @@ mtx.sign(keyring);
 
 // The transaction should now verify.
 assert(mtx.verify());
-assert(tx.getFee() === 40000);
+assert(mtx.getFee() === 40000);
 
 // Commit our transaction and make it immutable.
 // This turns it from an MTX into a TX object.
