@@ -12,9 +12,11 @@ var mempool = new bcoin.mempool({ chain: chain });
 var pool = new bcoin.pool({ chain: chain, mempool: mempool, maxPeers: 8 });
 
 // Open the pool (implicitly opens mempool and chain).
-pool.open().then(function() {
+(async function() {
+  await pool.open();
+
   // Connect, start retrieving and relaying txs
-  pool.connect();
+  await pool.connect();
 
   // Start the blockchain sync.
   pool.startSync();
@@ -34,7 +36,7 @@ pool.open().then(function() {
     console.log('Saw transaction:');
     console.log(tx.rhash);
   });
-});
+})();
 
 // Start up a segnet4 sync in-memory
 // while we're at it (because we can).
@@ -56,9 +58,11 @@ var tpool = new bcoin.pool({
   size: 8
 });
 
-tpool.open().then(function() {
+(async function() {
+  await pool.open();
+
   // Connect, start retrieving and relaying txs
-  tpool.connect();
+  await tpool.connect();
 
   // Start the blockchain sync.
   tpool.startSync();
@@ -77,6 +81,6 @@ tpool.open().then(function() {
     console.log('Saw segnet4 transaction:');
     console.log(tx);
   });
-});
+})();
 
 ```
