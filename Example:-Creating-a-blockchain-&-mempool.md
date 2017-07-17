@@ -19,11 +19,11 @@ var miner = new bcoin.miner({ chain: chain, mempool: mempool });
 // Open the miner (initialize the databases, etc).
 // Miner will implicitly call `open` on chain and mempool.
 miner.open().then(function() {
-  // Create a block "attempt".
-  return miner.createBlock();
-}).then(function(attempt) {
+  // Create a Cpu miner job
+  return miner.createJob();
+}).then(function(job) {
   // Mine the block on the worker pool (use mine() for the master process)
-  return attempt.mineAsync();
+  return job.mineAsync();
 }).then(function(block) {
   // Add the block to the chain
   console.log('Adding %s to the blockchain.', block.rhash);
