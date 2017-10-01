@@ -1,35 +1,48 @@
-``` js
-var bcoin = require('bcoin');
+'use strict';
 
-bcoin.set({
-  // Default network (so we can avoid passing
-  // the `network` option into every object below.
+process.title = 'bcoin';
+
+
+const assert = require('assert');
+const MTX = require('bcoin/lib/primitives/mtx');
+const FullNode = require('bcoin/lib/node/fullnode');
+const consensus = require('bcoin/lib/protocol/consensus');
+const co = require('bcoin/lib/utils/co');
+const coin = require('bcoin/lib/coins/coins');
+
+const node = new FullNode({
   network: 'regtest',
-  // Enable the global worker pool
-  // for mining and transaction verification.
-  useWorkers: true
+  db: 'memory',
+  prefix: '/home/.bcoin/regtest',
+  apiKey: 'bikeshed',
+  nodes: '127.0.0.1',
+  port: 48444,
+  env: true,
+  logFile: true,
+  logConsole: true,
+  logLevel: 'debug',
+  persistent: true,
+  workers: true,
+  listen: true,
+  plugins: [require('bcoin/lib/wallet/plugin')]
 });
 
-// Start up a blockchain, mempool, and miner using in-memory
-// databases (stored in a red-black tree instead of on-disk).
-var chain = new bcoin.chain({ db: 'memory' });
-var mempool = new bcoin.mempool({ chain: chain });
-var miner = new bcoin.miner({ chain: chain, mempool: mempool });
-
-// Open the miner (initialize the databases, etc).
-// Miner will implicitly call `open` on chain and mempool.
-miner.open().then(function() {
-  // Create a Cpu miner job
-  return miner.createJob();
-}).then(function(job) {
-  // Mine the block on the worker pool (use mine() for the master process)
-  return job.mineAsync();
-}).then(function(block) {
-  // Add the block to the chain
-  console.log('Adding %s to the blockchain.', block.rhash);
-  console.log(block);
-  return chain.add(block);
-}).then(function() {
-  console.log('Added block!');
+process.on('unhandledRejection', (err, promise) => {
+  throw err;
 });
-```
+
+(async function connection() {
+  await node.open();
+  await node.connect();
+  await node.pool.connect();
+  node.pool.startSync();
+  consensus.COINBASE_MATURITY = 0;
+})().then(async function miner() {
+  const tip = node.chain.tip;
+  const job = await node.miner.createJob(tip);
+  const entry = await node.chain.getEntry(node.chain.tip.hash);
+  const block = await node.miner.mineBlock(entry);
+  await node.chain.add(block);
+  await node.relay(node.chain.db.state.tx);
+});
+
