@@ -1,3 +1,6 @@
+# WIKI DEPRECATED
+This wiki is no longer being maintained. See examples in `docs/` [here](https://github.com/bcoin-org/bcoin/tree/master/docs) or the guides at [bcoin.io](http://bcoin.io/guides.html)
+
 ``` js
 var bcoin = require('bcoin').set('main');
 
