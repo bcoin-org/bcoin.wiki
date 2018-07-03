@@ -1,1 +1,1 @@
-This page has moved to: [docs](/bcoin-org/bcoin/blob/master/docs/CLI.md)
+This page has moved to: [docs/CLI](/bcoin-org/bcoin/blob/master/docs/CLI.md)
