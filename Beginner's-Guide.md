@@ -1,1 +1,1 @@
-This page has moved to: [docs](/bcoin-org/bcoin/blob/master/docs/Beginner's-Guide.md)
+This page has moved to: [docs/Beginner's-Guide](/bcoin-org/bcoin/blob/master/docs/Beginner's-Guide.md)
