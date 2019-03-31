@@ -1,1 +1,1 @@
-This page has moved to: [docs/Configuration](/bcoin-org/bcoin/blob/master/docs/Configuration.md)
+This page has moved to: [docs/configuration](/bcoin-org/bcoin/blob/master/docs/configuration.md)
